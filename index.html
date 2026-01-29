@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>Interactive World Map</title>
+
+        <!-- Leaflet CSS -->
+          <link
+              rel="stylesheet"
+                  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+                      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+                          crossorigin=""
+                            />
+                              <style>
+                                  html, body { height: 100%; margin: 0; }
+                                      #map { height: 100%; width: 100%; background: #111; }
+                                        </style>
+                                        </head>
+                                        <body>
+                                          <div id="map"></div>
+
+                                            <!-- Leaflet JS -->
+                                              <script
+                                                  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+                                                      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+                                                          crossorigin=""
+                                                            ></script>
+
+                                                              <script>
+                                                                  // 1) Tell Leaflet we're using a "simple" 2D coordinate system (image pixels)
+                                                                      const map = L.map("map", {
+                                                                            crs: L.CRS.Simple,
+                                                                                  minZoom: -3,
+                                                                                        maxZoom: 4,
+                                                                                              zoomSnap: 0.25
+                                                                                                  });
+
+                                                                                                      // 2) Define your image size in pixels (UPDATE THESE!)
+                                                                                                          // Open your image properties and set these correctly.
+                                                                                                              const imgWidth = 828;   // <-- change me
+                                                                                                                  const imgHeight = 1792;  // <-- change me
+
+                                                                                                                      // 3) Create bounds for the image
+                                                                                                                          const bounds = [[0, 0], [imgHeight, imgWidth]];
+
+                                                                                                                              // 4) Add the image as the map
+                                                                                                                                  L.imageOverlay("Underfell.jpg", bounds).addTo(map);
+
+                                                                                                                                      // 5) Fit view to image
+                                                                                                                                          map.fitBounds(bounds);
+
+                                                                                                                                              // Helper to make points easier (x,y in pixels)
+                                                                                                                                                  function p(x, y) { return [y, x]; } // Leaflet uses [lat, lng] -> we treat as [y, x]
+
+                                                                                                                                                      // --- Example clickable marker ---
+                                                                                                                                                          L.marker(p(1200, 800)).addTo(map)
+                                                                                                                                                                .bindPopup("<b>Port Aeaea</b><br/>Trade town on the river.");
+
+                                                                                                                                                                    // --- Example clickable region (rectangle) ---
+                                                                                                                                                                        L.rectangle([p(600, 600), p(1400, 1600)], {weight: 2})
+                                                                                                                                                                              .addTo(map)
+                                                                                                                                                                                    .bindPopup("<b>The Black Forest</b><br/>It watches back.");
+
+                                                                                                                                                                                        // --- Example: click to show coords (useful for placing pins) ---
+                                                                                                                                                                                            map.on("click", (e) => {
+                                                                                                                                                                                                  const x = Math.round(e.latlng.lng);
+                                                                                                                                                                                                        const y = Math.round(e.latlng.lat);
+                                                                                                                                                                                                              L.popup()
+                                                                                                                                                                                                                      .setLatLng(e.latlng)
+                                                                                                                                                                                                                              .setContent(`x: <b>${x}</b>, y: <b>${y}</b>`)
+                                                                                                                                                                                                                                      .openOn(map);
+                                                                                                                                                                                                                                          });
+                                                                                                                                                                                                                                            </script>
+                                                                                                                                                                                                                                            </body>
+                                                                                                                                                                                                                                            </html>
